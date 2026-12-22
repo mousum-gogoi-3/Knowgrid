@@ -248,7 +248,9 @@ Create the model directory:
 New-Item -ItemType Directory -Force -Path .\models
 ```
 
-All three model files should be placed inside this directory unless you intentionally configure another model location.
+The embedding and reranker models must be placed inside this directory.
+
+The generation model can be stored in this directory or another accessible location. Its full file path must be configured using `generation_model_path` in `config/settings.json`.
 
 ### 6.1 Qwen3 8B — Generation model
 
@@ -270,11 +272,9 @@ https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf
 
 The file is approximately 5 GB.
 
-Save it inside:
+Save the downloaded file in a location of your choice.
 
-```text
-Knowgrid\models\
-```
+You will configure its full path using `generation_model_path` in Section 7.
 
 ### 6.2 Qwen3 Embedding 0.6B
 
@@ -326,71 +326,64 @@ Use the Q4_K_M file, not an arbitrary quantization or a different model architec
 
 ### 6.4 Verify the model directory
 
-After downloading, run:
+After downloading the embedding and reranker models, run:
 
 ```powershell
 Get-ChildItem .\models
 ```
 
-The directory should contain:
+The directory should contain these two files:
 
 ```text
 models/
-    Qwen3-8B-Q4_K_M.gguf
     Qwen3-Embedding-0.6B-Q8_0.gguf
     Qwen3-Reranker-0.6B-Q4_K_M.gguf
 ```
 
+The generation model may also be stored here, but this is optional. It can be stored elsewhere if its full path is configured in `generation_model_path`.
+
 Check that the downloads completed fully. A partially downloaded GGUF file cannot be used reliably.
 
 **Storage note:** The three model files together require roughly 6 GB of disk space. Keep additional free space for Python dependencies, application data, indexes, and uploaded documents.
-
 ## 7. Configure Knowgrid
 
-Knowgrid keeps local configuration separate from the source code.
-
-The local settings file is:
+Knowgrid stores local machine-specific configuration in:
 
 ```text
 config\settings.json
 ```
 
-This file is intentionally excluded from GitHub because it contains machine-specific settings.
+This file is excluded from GitHub.
 
-Before launching Knowgrid, inspect:
+The configuration uses these settings:
 
-```text
-config\settings.py
+| Setting | Purpose |
+|---|---|
+| `llama_dir` | Directory containing `llama-server.exe` |
+| `generation_model_path` | Full path to the Qwen3 8B GGUF file |
+| `embedding_model_file` | Embedding filename inside `models/` |
+| `embedding_dim` | Embedding dimension; default 1024 |
+| `reranker_model_file` | Reranker filename inside `models/` |
+| `tesseract_path` | Optional Tesseract executable path |
+
+Use paths appropriate for your computer.
+
+For example:
+
+```json
+{
+  "llama_dir": "D:/llama",
+  "generation_model_path": "D:/Knowgrid/models/Qwen3-8B-Q4_K_M.gguf",
+  "embedding_model_file": "Qwen3-Embedding-0.6B-Q8_0.gguf",
+  "embedding_dim": 1024,
+  "reranker_model_file": "Qwen3-Reranker-0.6B-Q4_K_M.gguf",
+  "tesseract_path": ""
+}
 ```
 
-This file defines the application's settings and defaults.
+The generation model can be stored outside the Knowgrid directory. The embedding and reranker filenames refer to files inside `Knowgrid\models\`.
 
-Configure the local installation using the setting names and structure defined there. In particular, verify the paths for:
-
-1. llama.cpp executable (`llama-server.exe`).
-2. Qwen3 8B generation model.
-3. Qwen3 Embedding model.
-4. Qwen3 Reranker model.
-
-Use the actual paths on your computer.
-
-For example, if you installed everything under the D drive, your files may be located at:
-
-```text
-D:\Knowgrid\models\Qwen3-8B-Q4_K_M.gguf
-
-D:\Knowgrid\models\Qwen3-Embedding-0.6B-Q8_0.gguf
-
-D:\Knowgrid\models\Qwen3-Reranker-0.6B-Q4_K_M.gguf
-
-D:\llama\llama-server.exe
-```
-
-These are example paths, not universal defaults.
-
-Do not copy a settings file from another computer without checking its paths. The application must point to files that actually exist on your machine.
-
-**Important:** Do not invent new JSON keys. Use the exact schema and setting names defined in `config/settings.py`.
+Do not add unsupported setting names. Refer to `config/settings.py` for the complete settings schema.
 
 ## 8. Launch Knowgrid
 

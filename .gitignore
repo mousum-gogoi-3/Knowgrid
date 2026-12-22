@@ -10,8 +10,7 @@ __pycache__/
 .tmp/
 
 # Logs
-logs/*.log
-logs/*.log.*
+logs/
 
 # Runtime databases & derived retrieval indexes
 database/*.db
@@ -27,7 +26,7 @@ data/processed/chunks/*
 evaluation/reports/*
 
 # Local models & secrets/config
-models/*.gguf
+models/
 config/settings.json
 .env
 .env.*

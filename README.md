@@ -63,16 +63,18 @@ This release has completed implementation, independent auditing, and manual Wind
 ```text
 Knowgrid/
 ├── backend/             # FastAPI backend and RAG services
+│   └── routes/          # API routes
 ├── config/              # Settings and portable path management
 ├── desktop/             # PySide6 desktop application
 │   └── qml/             # Qt Quick/QML interface
 ├── evaluation/
 │   └── datasets/        # Evaluation datasets
-├── prd/                 # PRDs, implementation reports and audits
 ├── tests/               # Automated regression tests
-├── requirements.txt     # Pinned Python dependencies
+├── .gitignore
 ├── Commands.txt         # Application launch command
-└── README.md
+├── requirements.txt     # Python dependencies
+├── README.md
+└── Setup.md             # Installation guide
 ```
 
 Runtime databases, indexes, personal documents, local model weights, caches, and generated reports are intentionally excluded from version control.
@@ -93,7 +95,7 @@ The generation, embedding, and reranking models are not included in this reposit
 
 Want to install and run Knowgrid on your Windows PC?
 
-See the complete [SETUP GUIDE](SETUP.md) for prerequisites, Python installation, llama.cpp setup, model downloads, configuration, and launch instructions.
+See the complete [SETUP GUIDE](Setup.md) for prerequisites, Python installation, llama.cpp setup, model downloads, configuration, and launch instructions.
 
 
 ## Storage and Privacy
