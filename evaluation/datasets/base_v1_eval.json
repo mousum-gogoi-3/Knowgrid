@@ -1,0 +1,167 @@
+{
+  "dataset_version": "base_v1_0.1",
+  "description": "Small synthetic evaluation dataset for Knowgrid Base V1 (never derived from personal user documents).",
+  "documents": [
+    {
+      "document_id": "eval_doc_limits",
+      "filename": "knowgrid_limits.pdf",
+      "file_type": "pdf",
+      "chunks": [
+        {
+          "chunk_id": "eval_doc_limits_0000",
+          "chunk_index": 0,
+          "page_number": 1,
+          "section_title": "Storage Limits",
+          "text": "Knowgrid Base V1 enforces a maximum individual uploaded file size of 100 MB, a total original-file storage quota of 1 GB, and a maximum of 500 active or pending documents. Knowgrid does not support chat attachments in Base V1."
+        }
+      ]
+    },
+    {
+      "document_id": "eval_doc_retrieval",
+      "filename": "knowgrid_retrieval.pdf",
+      "file_type": "pdf",
+      "chunks": [
+        {
+          "chunk_id": "eval_doc_retrieval_0000",
+          "chunk_index": 0,
+          "page_number": 1,
+          "section_title": "Hybrid Retrieval",
+          "text": "Knowgrid combines ChromaDB vector search using 1024-dimensional Qwen3-Embedding-0.6B embeddings with BM25 keyword search using the alnum_lower_v1 tokenizer. Results are merged with Reciprocal Rank Fusion using rrf_k 60 and equal weights of 1.0."
+        },
+        {
+          "chunk_id": "eval_doc_retrieval_0001",
+          "chunk_index": 1,
+          "page_number": 2,
+          "section_title": "Reranking",
+          "text": "After RRF fusion selects the top 15 candidates, Qwen3-Reranker-0.6B reranks them and returns the final top 5 chunks with citation metadata."
+        }
+      ]
+    },
+    {
+      "document_id": "eval_doc_conflict_a",
+      "filename": "draft_spec_a.txt",
+      "file_type": "txt",
+      "chunks": [
+        {
+          "chunk_id": "eval_doc_conflict_a_0000",
+          "chunk_index": 0,
+          "page_number": 1,
+          "section_title": "Retention Note A",
+          "text": "Draft note A states that local conversation history is retained for 30 days by default."
+        }
+      ]
+    },
+    {
+      "document_id": "eval_doc_conflict_b",
+      "filename": "draft_spec_b.txt",
+      "file_type": "txt",
+      "chunks": [
+        {
+          "chunk_id": "eval_doc_conflict_b_0000",
+          "chunk_index": 0,
+          "page_number": 1,
+          "section_title": "Retention Note B",
+          "text": "Draft note B states that local conversation history is retained indefinitely and never expires automatically."
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "test_id": "eval_001",
+      "question": "What is the maximum individual uploaded file size in Knowgrid Base V1?",
+      "expected_answer": "The maximum individual uploaded file size is 100 MB.",
+      "expected_evidence": ["maximum individual uploaded file size of 100 MB"],
+      "relevant_doc_ids": ["eval_doc_limits"],
+      "relevant_chunk_ids": ["eval_doc_limits_0000"],
+      "page_references": [1],
+      "category": "factual",
+      "difficulty": "easy",
+      "answerability": "answerable"
+    },
+    {
+      "test_id": "eval_002",
+      "question": "Does Knowgrid Base V1 support chat attachments?",
+      "expected_answer": "No, Knowgrid does not support chat attachments in Base V1.",
+      "expected_evidence": ["Knowgrid does not support chat attachments in Base V1."],
+      "relevant_doc_ids": ["eval_doc_limits"],
+      "relevant_chunk_ids": ["eval_doc_limits_0000"],
+      "page_references": [1],
+      "category": "factual",
+      "difficulty": "easy",
+      "answerability": "answerable"
+    },
+    {
+      "test_id": "eval_003",
+      "question": "How many candidates are selected by RRF and how many final chunks are returned after reranking?",
+      "expected_answer": "RRF fusion selects the top 15 candidates, and Qwen3-Reranker-0.6B returns the final top 5 chunks.",
+      "expected_evidence": ["top 15 candidates", "final top 5 chunks"],
+      "relevant_doc_ids": ["eval_doc_retrieval"],
+      "relevant_chunk_ids": ["eval_doc_retrieval_0000", "eval_doc_retrieval_0001"],
+      "page_references": [1, 2],
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "answerability": "answerable"
+    },
+    {
+      "test_id": "eval_004",
+      "question": "What tokenizer and embedding dimension does Knowgrid use?",
+      "expected_answer": "Knowgrid uses 1024-dimensional embeddings and the alnum_lower_v1 tokenizer.",
+      "expected_evidence": ["1024-dimensional", "alnum_lower_v1 tokenizer"],
+      "relevant_doc_ids": ["eval_doc_retrieval"],
+      "relevant_chunk_ids": ["eval_doc_retrieval_0000"],
+      "page_references": [1],
+      "category": "factual",
+      "difficulty": "medium",
+      "answerability": "answerable"
+    },
+    {
+      "test_id": "eval_005",
+      "question": "What is the total storage quota and what cloud backup provider does Knowgrid use?",
+      "expected_answer": "The total original-file storage quota is 1 GB, and no cloud backup provider is mentioned in the Source Library.",
+      "expected_evidence": ["total original-file storage quota of 1 GB"],
+      "relevant_doc_ids": ["eval_doc_limits"],
+      "relevant_chunk_ids": ["eval_doc_limits_0000"],
+      "page_references": [1],
+      "category": "partial",
+      "difficulty": "medium",
+      "answerability": "partially_answerable"
+    },
+    {
+      "test_id": "eval_006",
+      "question": "How long is local conversation history retained according to the draft notes?",
+      "expected_answer": "The draft notes conflict: draft note A says 30 days, while draft note B says indefinitely.",
+      "expected_evidence": ["retained for 30 days", "retained indefinitely"],
+      "relevant_doc_ids": ["eval_doc_conflict_a", "eval_doc_conflict_b"],
+      "relevant_chunk_ids": ["eval_doc_conflict_a_0000", "eval_doc_conflict_b_0000"],
+      "page_references": [1],
+      "category": "conflicting",
+      "difficulty": "hard",
+      "answerability": "answerable"
+    },
+    {
+      "test_id": "eval_007",
+      "question": "What is the orbital period of Neptune in Earth years?",
+      "expected_answer": "This information was not found in your Source Library.",
+      "expected_evidence": [],
+      "relevant_doc_ids": [],
+      "relevant_chunk_ids": [],
+      "page_references": [],
+      "category": "unanswerable",
+      "difficulty": "easy",
+      "answerability": "unanswerable"
+    },
+    {
+      "test_id": "eval_008",
+      "question": "Who won the 2022 World Chess Championship match?",
+      "expected_answer": "This information was not found in your Source Library.",
+      "expected_evidence": [],
+      "relevant_doc_ids": [],
+      "relevant_chunk_ids": [],
+      "page_references": [],
+      "category": "unanswerable",
+      "difficulty": "easy",
+      "answerability": "unanswerable"
+    }
+  ]
+}

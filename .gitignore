@@ -1,0 +1,48 @@
+# Python virtual environment & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local caches & temporary staging
+.cache/
+.tmp/
+
+# Logs
+logs/*.log
+logs/*.log.*
+
+# Runtime databases & derived retrieval indexes
+database/*.db
+database/*.db-wal
+database/*.db-shm
+indexes/chroma/
+indexes/bm25/
+
+# User documents & processed artifacts
+data/source_library/*
+data/processed/extracted_text/*
+data/processed/chunks/*
+evaluation/reports/*
+
+# Local models & secrets/config
+models/*.gguf
+config/settings.json
+.env
+.env.*
+*.secret
+*.key
+
+# Knowgrid local runtime data
+data/
+indexes/
+
+# SQLite backups
+database/backups/
+
+# Temporary root-level diagnostic artifact
+/-Uri
+
+# Internal project documentation and development reports
+prd/

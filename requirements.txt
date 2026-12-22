@@ -1,0 +1,32 @@
+# Knowgrid Base V1 — Pinned Direct Dependencies
+# Python 3.12.10 (Windows 64-bit) — installed in D:\Knowgrid\.venv
+# Excludes PySide6 metapackage & PySide6-WebEngine (Essentials + Addons provide Qt Quick/QML).
+# Excludes PyTorch/CUDA/llama-cpp-python (inference runs via external D:\llama).
+
+# Desktop UI (Qt Quick/QML)
+PySide6_Essentials==6.12.1
+PySide6_Addons==6.12.1
+shiboken6==6.12.1
+
+# Local Backend & HTTP
+fastapi==0.168.3
+uvicorn==0.58.0
+httpx==0.29.0
+python-multipart==0.0.37
+
+# Vector Store & Keyword Retrieval
+chromadb==1.5.9
+rank-bm25==0.2.2
+numpy==2.5.5
+
+# Document Processing (PDF, DOCX, OCR wrapper)
+pymupdf==2.3
+python-docx==1.2.0
+pytesseract==0.3.13
+pillow==13.0.0
+
+# Evaluation PDF Export
+reportlab==5.1.3
+
+# Testing
+pytest==9.2.0

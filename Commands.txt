@@ -1,0 +1,2 @@
+cd D:\Knowgrid
+.\.venv\Scripts\python.exe -m desktop.main
