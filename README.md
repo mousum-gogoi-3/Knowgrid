@@ -89,59 +89,12 @@ Runtime databases, indexes, personal documents, local model weights, caches, and
 
 The generation, embedding, and reranking models are not included in this repository. Users must obtain compatible model files separately.
 
-## Setup
+## Installation
 
-### 1. Clone the repository
+Want to install and run Knowgrid on your Windows PC?
 
-```powershell
-git clone <YOUR-REPOSITORY-URL>
-cd Knowgrid
-```
+See the complete [SETUP GUIDE](SETUP.md) for prerequisites, Python installation, llama.cpp setup, model downloads, configuration, and launch instructions.
 
-### 2. Create a Python virtual environment
-
-```powershell
-py -3.12 -m venv .venv
-```
-
-### 3. Activate the environment
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### 4. Install dependencies
-
-```powershell
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 5. Configure local dependencies
-
-Knowgrid stores local settings in:
-
-```text
-config/settings.json
-```
-
-This file stores machine-specific settings and is intentionally excluded from Git. Knowgrid uses default settings when the file is absent; local settings are saved to this file.
-
-Configure the following paths according to your local installation:
-
-- `llama_dir`: Directory containing the llama.cpp runtime.
-- `generation_model_path`: Path to the Qwen3 8B GGUF model.
-- `tesseract_path`: Optional Tesseract executable path.
-
-The embedding and reranker model files must be placed in the local `models/` directory using their configured filenames.
-
-### 6. Launch Knowgrid
-
-```powershell
-python -m desktop.main
-```
-
-Refer to the application's configuration and runtime requirements before starting inference.
 
 ## Storage and Privacy
 
